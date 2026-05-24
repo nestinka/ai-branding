@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nestinka Rebello — Fintech Operator</title>
+  <meta name="description" content="Fintech operator building trust infrastructure for global money movement. Bridging compliance, technology, and execution for institutions operating across borders." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: { DEFAULT: '#16181C', 900: '#0F1114', 800: '#16181C', 700: '#1E2127', 600: '#2A2E36', 500: '#3A3F49' },
+            offwhite: { DEFAULT: '#F7F6F2', 200: '#EFEDE6' },
+            electric: { DEFAULT: '#2B5BFF', soft: '#5B7FFF' },
+            emerald2: { DEFAULT: '#2F9E7E' },
+          },
+          fontFamily: {
+            display: ['Satoshi', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: { tightest: '-0.04em', tighter2: '-0.03em' },
+          boxShadow: {
+            float: '0 1px 2px rgba(15,17,20,0.06), 0 12px 32px -8px rgba(43,91,255,0.14), 0 2px 8px rgba(15,17,20,0.04)',
+            floatDark: '0 1px 2px rgba(0,0,0,0.4), 0 24px 48px -16px rgba(43,91,255,0.22)',
+            inset1: 'inset 0 1px 0 rgba(255,255,255,0.06)',
+          },
+          transitionTimingFunction: { spring: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { background: #F7F6F2; color: #16181C; -webkit-font-smoothing: antialiased; }
+    ::selection { background: rgba(43,91,255,0.16); color: #16181C; }
+
+    /* Grain texture overlay */
+    .grain::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      opacity: 0.5; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    }
+
+    /* Layered radial gradient field (dark hero) */
+    .field-dark {
+      background-color: #0F1114;
+      background-image:
+        radial-gradient(60% 50% at 78% 18%, rgba(43,91,255,0.22), transparent 60%),
+        radial-gradient(46% 40% at 12% 88%, rgba(47,158,126,0.14), transparent 60%),
+        radial-gradient(90% 80% at 50% -10%, rgba(30,33,39,0.9), transparent 70%);
+    }
+
+    /* Portrait duotone treatment */
+    .portrait {
+      filter: grayscale(1) contrast(1.06) brightness(0.95);
+      mix-blend-mode: luminosity;
+    }
+    .portrait-wrap::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(180deg, rgba(43,91,255,0.20) 0%, transparent 38%, rgba(15,17,20,0.55) 100%);
+      mix-blend-mode: multiply;
+    }
+    .portrait-wrap::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    /* Animated transaction flow line */
+    .flow path { stroke-dasharray: 6 10; animation: dash 2.6s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -160; } }
+
+    .pulse-dot { animation: pulse 2.4s var(--tw-ease, cubic-bezier(0.16,1,0.3,1)) infinite; }
+    @keyframes pulse { 0%,100% { opacity: 0.35; transform: scale(0.9);} 50% { opacity: 1; transform: scale(1.15);} }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .link-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .link-underline:hover { background-size: 100% 1px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .flow path, .pulse-dot { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <nav class="mx-auto max-w-6xl px-6">
+      <div class="mt-4 flex items-center justify-between rounded-full border border-white/10 bg-graphite-900/70 px-5 py-3 backdrop-blur-md shadow-floatDark">
+        <a href="#top" class="group flex items-center gap-2.5 text-offwhite">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-electric/15 ring-1 ring-electric/30">
+            <span class="h-2 w-2 rounded-sm bg-electric"></span>
+          </span>
+          <span class="font-display font-bold tracking-tighter2 text-[15px]">Nestinka Rebello</span>
+        </a>
+        <div class="hidden items-center gap-7 text-[13px] text-offwhite/70 md:flex">
+          <a href="#about" class="link-underline transition-colors hover:text-offwhite focus-visible:text-offwhite focus-visible:outline-none">About</a>
+          <a href="#expertise" class="link-underline transition-colors hover:text-offwhite focus-visible:text-offwhite focus-visible:outline-none">Expertise</a>
+          <a href="#journey" class="link-underline transition-colors hover:text-offwhite focus-visible:text-offwhite focus-visible:outline-none">Journey</a>
+          <a href="#impact" class="link-underline transition-colors hover:text-offwhite focus-visible:text-offwhite focus-visible:outline-none">Impact</a>
+        </div>
+        <a href="#contact" class="rounded-full bg-offwhite px-4 py-2 text-[13px] font-medium text-graphite transition-transform duration-300 ease-spring hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/60">
+          Get in touch
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="field-dark grain relative overflow-hidden">
+    <!-- world grid -->
+    <div class="pointer-events-none absolute inset-0 z-0 opacity-[0.18]"
+         style="background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 40%,black,transparent 90%);-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,black,transparent 90%);"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+      <div class="grid items-center gap-14 md:grid-cols-12">
+        <div class="md:col-span-7">
+          <div class="reveal inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[12px] text-offwhite/75 backdrop-blur">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald2 pulse-dot"></span>
+            Fintech operator · Cross-border payments &amp; compliance
+          </div>
+
+          <h1 class="reveal mt-7 font-display font-black tracking-tightest text-offwhite text-[44px] leading-[1.02] sm:text-[58px] md:text-[68px]">
+            Trust infrastructure<br />
+            for global<br />
+            <span class="text-electric-soft">money movement.</span>
+          </h1>
+
+          <p class="reveal mt-7 max-w-xl text-[17px] leading-[1.7] text-offwhite/65">
+            I help EMIs and financial institutions scale cross-border payment operations
+            with seamless compliance management and intelligent transaction monitoring —
+            built with operational clarity, from Goa to global markets.
+          </p>
+
+          <div class="reveal mt-9 flex flex-wrap items-center gap-3">
+            <a href="#contact" class="group inline-flex items-center gap-2 rounded-full bg-electric px-6 py-3 text-[14px] font-medium text-white shadow-floatDark transition-transform duration-300 ease-spring hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">
+              Let's talk
+              <svg class="h-4 w-4 transition-transform duration-300 ease-spring group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#journey" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-[14px] font-medium text-offwhite/85 transition-colors duration-300 hover:bg-white/5 active:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/60">
+              View journey
+            </a>
+          </div>
+        </div>
+
+        <!-- portrait + flow card -->
+        <div class="reveal md:col-span-5">
+          <div class="relative mx-auto max-w-sm">
+            <div class="portrait-wrap relative overflow-hidden rounded-[26px] bg-graphite-700 shadow-floatDark">
+              <img src="https://nestinka.in/assets/img/hero-img-1.png" alt="Nestinka Rebello" class="portrait h-full w-full object-cover" />
+            </div>
+
+            <!-- floating transaction card -->
+            <div class="absolute -bottom-6 -left-6 w-[230px] rounded-2xl border border-white/10 bg-graphite-800/85 p-4 shadow-floatDark backdrop-blur-md">
+              <div class="flex items-center justify-between text-[11px] text-offwhite/55">
+                <span>Transaction monitoring</span>
+                <span class="inline-flex items-center gap-1 text-emerald2"><span class="h-1.5 w-1.5 rounded-full bg-emerald2 pulse-dot"></span>cleared</span>
+              </div>
+              <svg class="flow mt-3 w-full" height="34" viewBox="0 0 200 34" fill="none">
+                <path d="M2 26 H60 l8 -16 H120 l8 14 H198" stroke="#2B5BFF" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="60" cy="26" r="2.5" fill="#5B7FFF"/>
+                <circle cx="128" cy="24" r="2.5" fill="#2F9E7E"/>
+              </svg>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="font-display text-2xl font-bold tracking-tighter2 text-offwhite">2.0s</span>
+                <span class="text-[11px] text-offwhite/45">avg settle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 border-t border-white/5">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-5 text-[12px] uppercase tracking-[0.18em] text-offwhite/35">
+        <span>Compliance management</span><span class="text-electric/50">/</span>
+        <span>AML &amp; transaction monitoring</span><span class="text-electric/50">/</span>
+        <span>Cross-border payments</span><span class="text-electric/50">/</span>
+        <span>AI-assisted operations</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative bg-offwhite py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <p class="reveal text-[12px] font-medium uppercase tracking-[0.2em] text-electric">About</p>
+          <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tighter2 text-graphite md:text-[40px] md:leading-[1.08]">
+            From a quiet start in Goa to global fintech.
+          </h2>
+        </div>
+        <div class="md:col-span-8 md:pl-6">
+          <div class="reveal space-y-5 text-[17px] leading-[1.75] text-graphite-500">
+            <p class="text-graphite">
+              I'm Nestinka Rebello. My path began in 1995, in a newly opened computer
+              lab in Margao — watching a turtle move across a screen in Logo. That first
+              spark of curiosity became a career spent building systems where others saw obstacles.
+            </p>
+            <p>
+              Today I lead CodeMax IT Solutions as Director &amp; COO, building fintech
+              infrastructure that serves European and international markets from Goa.
+              Our Orion system processes transactions in around two seconds — against an
+              industry standard of 15–30 minutes. I work as an operator, not a marketer:
+              someone who understands systems, risk, and scale.
+            </p>
+            <p>
+              I believe meaningful innovation comes from asking questions, persistent
+              effort, and the willingness to find solutions — with calm under pressure
+              and clarity for the people relying on the work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="relative bg-graphite-900 grain overflow-hidden">
+    <div class="relative z-10 mx-auto max-w-6xl px-6 py-16 md:py-20">
+      <div class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/5 md:grid-cols-3">
+        <div class="reveal bg-graphite-900 p-8">
+          <div class="font-display text-4xl font-black tracking-tightest text-offwhite md:text-5xl">17<span class="text-electric-soft">+</span></div>
+          <p class="mt-2 text-[13px] text-offwhite/50">Years in technology</p>
+        </div>
+        <div class="reveal bg-graphite-900 p-8">
+          <div class="font-display text-4xl font-black tracking-tightest text-offwhite md:text-5xl">2<span class="text-electric-soft">s</span></div>
+          <p class="mt-2 text-[13px] text-offwhite/50">Transaction settle speed</p>
+        </div>
+        <div class="reveal col-span-2 bg-graphite-900 p-8 md:col-span-1">
+          <div class="font-display text-4xl font-black tracking-tightest text-offwhite md:text-5xl">1995</div>
+          <p class="mt-2 text-[13px] text-offwhite/50">First line of code</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise" class="relative bg-offwhite py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-2xl">
+        <p class="reveal text-[12px] font-medium uppercase tracking-[0.2em] text-electric">Specialized in</p>
+        <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tighter2 text-graphite md:text-[42px] md:leading-[1.06]">
+          Where experience meets application.
+        </h2>
+        <p class="reveal mt-5 text-[17px] leading-[1.7] text-graphite-500">
+          Each domain below reflects systems I've helped build and operate — focused on
+          practical outcomes, not slideware.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-5 md:grid-cols-3">
+        <!-- card -->
+        <article class="reveal group rounded-2xl border border-graphite/8 bg-white p-7 shadow-float transition-transform duration-500 ease-spring hover:-translate-y-1">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-electric/10 text-electric ring-1 ring-electric/15">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><path d="M3 11l4 4 10-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold tracking-tighter2 text-graphite">Efficient FinTech</h3>
+          <p class="mt-2 text-[15px] leading-[1.65] text-graphite-500">Built the Orion system — settling transactions in ~2 seconds versus a 15–30 minute industry norm.</p>
+        </article>
+
+        <article class="reveal group rounded-2xl border border-graphite/8 bg-white p-7 shadow-float transition-transform duration-500 ease-spring hover:-translate-y-1">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-emerald2/10 text-emerald2 ring-1 ring-emerald2/20">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><path d="M10 2l6 3v5c0 4-3 6.5-6 8-3-1.5-6-4-6-8V5l6-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold tracking-tighter2 text-graphite">Compliance &amp; Monitoring</h3>
+          <p class="mt-2 text-[15px] leading-[1.65] text-graphite-500">AML screening, real-time transaction monitoring, and risk operations engineered as trust — not friction.</p>
+        </article>
+
+        <article class="reveal group rounded-2xl border border-graphite/8 bg-white p-7 shadow-float transition-transform duration-500 ease-spring hover:-translate-y-1">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-electric/10 text-electric ring-1 ring-electric/15">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><path d="M4 14c2-6 10-6 12 0M7 7a3 3 0 106 0 3 3 0 00-6 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold tracking-tighter2 text-graphite">AI-Integrated Operations</h3>
+          <p class="mt-2 text-[15px] leading-[1.65] text-graphite-500">Embedding AI across operations to enhance human capability and streamline compliance-heavy workflows.</p>
+        </article>
+
+        <article class="reveal group rounded-2xl border border-graphite/8 bg-white p-7 shadow-float transition-transform duration-500 ease-spring hover:-translate-y-1">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-emerald2/10 text-emerald2 ring-1 ring-emerald2/20">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h14M10 3c2.5 2 2.5 12 0 14M10 3c-2.5 2-2.5 12 0 14" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold tracking-tighter2 text-graphite">Local to Global</h3>
+          <p class="mt-2 text-[15px] leading-[1.65] text-graphite-500">Delivering quality fintech from Margao to European and international clients — geography as no limit.</p>
+        </article>
+
+        <article class="reveal group rounded-2xl border border-graphite/8 bg-white p-7 shadow-float transition-transform duration-500 ease-spring hover:-translate-y-1">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-electric/10 text-electric ring-1 ring-electric/15">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><path d="M10 11a3 3 0 100-6 3 3 0 000 6zM4 16c1-3 11-3 12 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold tracking-tighter2 text-graphite">Collaborative Leadership</h3>
+          <p class="mt-2 text-[15px] leading-[1.65] text-graphite-500">Leading multi-country teams through coordination and active listening — guidance over command.</p>
+        </article>
+
+        <article class="reveal group rounded-2xl border border-graphite/8 bg-gradient-to-br from-graphite-900 to-graphite-700 p-7 shadow-floatDark transition-transform duration-500 ease-spring hover:-translate-y-1">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-offwhite ring-1 ring-white/15">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none"><path d="M3 17V8m4 9V4m4 13v-6m4 6V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold tracking-tighter2 text-offwhite">Operational Resilience</h3>
+          <p class="mt-2 text-[15px] leading-[1.65] text-offwhite/60">Four years in high-volume, millisecond-critical platforms taught adaptation through regulatory change.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="relative bg-graphite-900 grain overflow-hidden py-24 md:py-32">
+    <div class="relative z-10 mx-auto max-w-4xl px-6">
+      <div class="max-w-2xl">
+        <p class="reveal text-[12px] font-medium uppercase tracking-[0.2em] text-electric-soft">Journey</p>
+        <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tighter2 text-offwhite md:text-[42px] md:leading-[1.06]">
+          From code to leadership.
+        </h2>
+      </div>
+
+      <ol class="mt-14 relative border-l border-white/10 pl-8">
+        <li class="reveal relative pb-10">
+          <span class="absolute -left-[37px] top-1.5 grid h-4 w-4 place-items-center rounded-full bg-electric ring-4 ring-graphite-900"></span>
+          <div class="text-[12px] font-medium uppercase tracking-[0.16em] text-electric-soft">2023 — Present</div>
+          <h3 class="mt-1 font-display text-lg font-bold tracking-tighter2 text-offwhite">Director &amp; COO · CodeMax IT Solutions</h3>
+          <p class="mt-1.5 text-[15px] leading-[1.6] text-offwhite/55">Leading CodeMax's growth as a fintech company, driving AI integration across operations and serving international markets.</p>
+        </li>
+        <li class="reveal relative pb-10">
+          <span class="absolute -left-[37px] top-1.5 grid h-4 w-4 place-items-center rounded-full bg-electric/70 ring-4 ring-graphite-900"></span>
+          <div class="text-[12px] font-medium uppercase tracking-[0.16em] text-electric-soft">2019 — 2023</div>
+          <h3 class="mt-1 font-display text-lg font-bold tracking-tighter2 text-offwhite">Director &amp; CTO · CodeMax IT Solutions</h3>
+          <p class="mt-1.5 text-[15px] leading-[1.6] text-offwhite/55">Architected the technology behind CodeMax's fintech pivot — built Orion, established European presence, recognized among Goa's "Top 10 Best &amp; Promising Startups."</p>
+        </li>
+        <li class="reveal relative pb-10">
+          <span class="absolute -left-[37px] top-1.5 grid h-4 w-4 place-items-center rounded-full bg-emerald2/80 ring-4 ring-graphite-900"></span>
+          <div class="text-[12px] font-medium uppercase tracking-[0.16em] text-electric-soft">2018 — 2019</div>
+          <h3 class="mt-1 font-display text-lg font-bold tracking-tighter2 text-offwhite">Development Manager · CodeMax</h3>
+          <p class="mt-1.5 text-[15px] leading-[1.6] text-offwhite/55">Managed the development lifecycle, building the foundation for CodeMax's growth in fintech.</p>
+        </li>
+        <li class="reveal relative pb-10">
+          <span class="absolute -left-[37px] top-1.5 grid h-4 w-4 place-items-center rounded-full bg-white/40 ring-4 ring-graphite-900"></span>
+          <div class="text-[12px] font-medium uppercase tracking-[0.16em] text-electric-soft">2016 — 2018</div>
+          <h3 class="mt-1 font-display text-lg font-bold tracking-tighter2 text-offwhite">Senior Developer · CodeMax</h3>
+          <p class="mt-1.5 text-[15px] leading-[1.6] text-offwhite/55">Joined CodeMax as a senior developer in its early growth, helping shape the engineering foundation.</p>
+        </li>
+        <li class="reveal relative pb-10">
+          <span class="absolute -left-[37px] top-1.5 grid h-4 w-4 place-items-center rounded-full bg-white/40 ring-4 ring-graphite-900"></span>
+          <div class="text-[12px] font-medium uppercase tracking-[0.16em] text-electric-soft">2011 — 2015</div>
+          <h3 class="mt-1 font-display text-lg font-bold tracking-tighter2 text-offwhite">Binary Options Development</h3>
+          <p class="mt-1.5 text-[15px] leading-[1.6] text-offwhite/55">Built platforms handling high-volume, millisecond-critical transactions — experience later adapted into fintech work.</p>
+        </li>
+        <li class="reveal relative pb-10">
+          <span class="absolute -left-[37px] top-1.5 grid h-4 w-4 place-items-center rounded-full bg-white/40 ring-4 ring-graphite-900"></span>
+          <div class="text-[12px] font-medium uppercase tracking-[0.16em] text-electric-soft">2006 — 2011</div>
+          <h3 class="mt-1 font-display text-lg font-bold tracking-tighter2 text-offwhite">Early Career · Building Skills</h3>
+          <p class="mt-1.5 text-[15px] leading-[1.6] text-offwhite/55">From trainee programmer to experienced developer across roles including Goa Cyber Work and Rubiq Solutions.</p>
+        </li>
+        <li class="reveal relative">
+          <span class="absolute -left-[37px] top-1.5 grid h-4 w-4 place-items-center rounded-full bg-white/40 ring-4 ring-graphite-900"></span>
+          <div class="text-[12px] font-medium uppercase tracking-[0.16em] text-electric-soft">1995</div>
+          <h3 class="mt-1 font-display text-lg font-bold tracking-tighter2 text-offwhite">First Code</h3>
+          <p class="mt-1.5 text-[15px] leading-[1.6] text-offwhite/55">Discovered Logo programming at Presentation Convent High School — the spark that started everything.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BEYOND / IMPACT -->
+  <section id="impact" class="relative bg-offwhite py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-2xl">
+        <p class="reveal text-[12px] font-medium uppercase tracking-[0.2em] text-electric">Beyond the code</p>
+        <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tighter2 text-graphite md:text-[42px] md:leading-[1.06]">
+          Adventure, impact, purpose.
+        </h2>
+      </div>
+
+      <div class="mt-14 grid gap-5 md:grid-cols-12">
+        <article class="reveal rounded-2xl border border-graphite/8 bg-white p-8 shadow-float md:col-span-7">
+          <h3 class="font-display text-xl font-bold tracking-tighter2 text-graphite">Safe Us Initiative</h3>
+          <p class="mt-3 text-[16px] leading-[1.7] text-graphite-500">
+            I started the Safe Us Initiative to teach women about the safety features
+            already on their phones — helping them feel safer and more confident, and
+            supporting educational access in rural Goa.
+          </p>
+          <blockquote class="mt-6 border-l-2 border-electric pl-4 font-display text-lg italic tracking-tighter2 text-graphite">
+            "If you have something, why not help others benefit from it too?"
+          </blockquote>
+        </article>
+
+        <article class="reveal rounded-2xl border border-graphite/8 bg-gradient-to-br from-graphite-900 to-graphite-700 p-8 text-offwhite shadow-floatDark md:col-span-5">
+          <h3 class="font-display text-xl font-bold tracking-tighter2">Goa's tech community</h3>
+          <p class="mt-3 text-[16px] leading-[1.7] text-offwhite/65">
+            Helping grow Goa from a tourism destination into a recognized technology
+            hub — proof that quality innovation can emerge from dedicated work, anywhere.
+          </p>
+        </article>
+
+        <article class="reveal rounded-2xl border border-graphite/8 bg-white p-8 shadow-float md:col-span-12">
+          <h3 class="font-display text-xl font-bold tracking-tighter2 text-graphite">Adventures that teach me</h3>
+          <p class="mt-3 max-w-3xl text-[16px] leading-[1.7] text-graphite-500">
+            Scuba diving in Lakshadweep, skydiving through clouds, monsoon motorcycle
+            rides — each one a lesson in preparation, adaptability, and staying calm
+            under pressure. Skills that translate directly into fast-paced fintech.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full bg-electric/8 px-3 py-1 text-[13px] font-medium text-electric ring-1 ring-electric/15">Calculated risk</span>
+            <span class="rounded-full bg-emerald2/10 px-3 py-1 text-[13px] font-medium text-emerald2 ring-1 ring-emerald2/20">Composure</span>
+            <span class="rounded-full bg-graphite/5 px-3 py-1 text-[13px] font-medium text-graphite ring-1 ring-graphite/10">Adaptability</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="field-dark grain relative overflow-hidden">
+    <div class="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center md:py-32">
+      <p class="reveal text-[12px] font-medium uppercase tracking-[0.2em] text-electric-soft">Get in touch</p>
+      <h2 class="reveal mt-5 font-display text-4xl font-black tracking-tightest text-offwhite md:text-6xl md:leading-[1.02]">
+        Let's engineer trust into<br class="hidden md:block" /> every transaction.
+      </h2>
+      <p class="reveal mx-auto mt-6 max-w-xl text-[17px] leading-[1.7] text-offwhite/60">
+        Open to conversations on cross-border payments, compliance infrastructure,
+        and building fintech that institutions can rely on quietly and confidently.
+      </p>
+      <div class="reveal mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a href="mailto:nestinka.rebello@gmail.com" class="inline-flex items-center gap-2 rounded-full bg-electric px-6 py-3 text-[14px] font-medium text-white shadow-floatDark transition-transform duration-300 ease-spring hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">
+          Email me
+        </a>
+        <a href="https://www.linkedin.com/in/nestinka-rebello/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-[14px] font-medium text-offwhite/85 transition-colors duration-300 hover:bg-white/5 active:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/60">
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <footer class="relative z-10 border-t border-white/8">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-7 text-[13px] text-offwhite/40 md:flex-row">
+        <span class="font-display font-bold tracking-tighter2 text-offwhite/70">Nestinka Rebello</span>
+        <span>Scaling compliant money movement · Built for operational clarity.</span>
+        <span>© 2026 — All rights reserved</span>
+      </div>
+    </footer>
+  </section>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (Math.min(i % 6, 5) * 60) + 'ms';
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
